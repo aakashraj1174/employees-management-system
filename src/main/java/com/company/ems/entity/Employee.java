@@ -1,0 +1,41 @@
+package com.company.ems.entity;
+import lombok.Getter;
+import lombok.Setter;
+import jakarta.persistence.*;
+
+@Entity
+@Getter
+@Setter
+@Table(name = "employees")
+
+public class Employee {
+
+
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String name;
+
+    @Column(nullable = false, unique = true)
+    private String email;
+
+    @Column(nullable = false)
+    private double salary;
+
+    @Column(name = "employee_code", unique = true)
+    private String employeeCode;
+
+
+    @ManyToOne
+    @JoinColumn(name = "department_id")
+    private Department department;
+
+
+
+
+
+
+}
