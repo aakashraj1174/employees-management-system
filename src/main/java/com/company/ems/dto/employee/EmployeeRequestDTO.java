@@ -25,6 +25,9 @@ public class EmployeeRequestDTO {
     @NotNull(message = "Required department id")
     private Long departmentId;
 
+    @NotNull(message = "Required role id")
+    private Long roleId;
+
 }
 
 

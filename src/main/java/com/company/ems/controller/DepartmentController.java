@@ -37,12 +37,14 @@ public class DepartmentController {
     }
 
     @PostMapping("/{id}")
-    public ResponseEntity<DepartmentResponse> createDepartment(@RequestBody Department department,@Valid @PathVariable DepartmentRequest request){
+    public ResponseEntity<DepartmentResponse> createDepartment(@RequestBody Department department,
+                                                               @Valid @PathVariable DepartmentRequest request){
          DepartmentResponse response = departmentService.createDepartment(request);
          return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
     @PutMapping("/{id}")
-    public ResponseEntity<DepartmentResponse> updateDepartment(@PathVariable Long id, @Valid @RequestBody DepartmentRequest request){
+    public ResponseEntity<DepartmentResponse> updateDepartment(@PathVariable Long id,
+                                                               @Valid @RequestBody DepartmentRequest request){
         return ResponseEntity.ok(departmentService.updateDepartment(id,request));
     }
 
