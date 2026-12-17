@@ -32,3 +32,18 @@ build/
 ### VS Code ###
 .vscode/
 .env
+
+cat >> .gitignore << 'EOF'
+
+### macOS ###
+.DS_Store
+**/.DS_Store
+
+### Logs and backups ###
+*.log
+log.txt
+*~
+
+### Secrets ###
+src/main/resources/application.properties
+EOF
