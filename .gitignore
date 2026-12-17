@@ -45,5 +45,4 @@ log.txt
 *~
 
 ### Secrets ###
-src/main/resources/application.properties
 EOF
