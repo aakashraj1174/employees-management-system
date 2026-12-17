@@ -2,8 +2,6 @@ package com.company.ems.controller;
 
 import com.company.ems.dto.leave.LeaveRequestDTO;
 import com.company.ems.dto.leave.LeaveResponseDTO;
-import com.company.ems.entity.Leave;
-import com.company.ems.repository.LeaveRepository;
 import com.company.ems.service.LeaveService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -57,7 +55,7 @@ public class LeaveController {
     }
 
    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delectLeave(@PathVariable Long id){
+    public ResponseEntity<Void> deleteLeave(@PathVariable Long id){
         leaveService.deleteLeave(id);
         return ResponseEntity.noContent().build();
 

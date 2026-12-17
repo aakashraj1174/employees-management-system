@@ -4,7 +4,6 @@ package com.company.ems.security;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
@@ -27,7 +26,7 @@ public class JWTUtil {
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         this.expiration = expiration;
 
-//        System.out.println("SECRET LENGTH = " + secret.length());
+//
     }
 
 //generate token : create a token at login

@@ -1,8 +1,8 @@
 package com.company.ems.mapper;
 
 import com.company.ems.dto.department.DepartmentRequest;
-import com.company.ems.entity.Department;
 import com.company.ems.dto.department.DepartmentResponse;
+import com.company.ems.entity.Department;
 import org.springframework.stereotype.Component;
 
 @Component

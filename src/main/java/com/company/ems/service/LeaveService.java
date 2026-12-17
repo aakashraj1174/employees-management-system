@@ -13,7 +13,6 @@ import com.company.ems.repository.LeaveRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.ResourceBundle;
 
 
 @Service
@@ -92,11 +91,11 @@ public class LeaveService {
         return leaveMapper.toLeaveResponseDTO(leaveRepository.save(leave));
     }
 
-    public Void deleteLeave(Long leaveId) {
+    public void deleteLeave(Long leaveId) {
         Leave existingLeave = leaveRepository.findById(leaveId)
                 .orElseThrow(()-> new ResourceNotFoundException("leave not found"));
         leaveRepository.delete(existingLeave);
-            return null;
+
     }
 
 

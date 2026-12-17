@@ -1,7 +1,8 @@
 package com.company.ems.entity;
+
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import jakarta.persistence.*;
 
 @Entity
 @Getter

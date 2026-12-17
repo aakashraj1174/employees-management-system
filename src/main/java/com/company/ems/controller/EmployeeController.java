@@ -1,8 +1,7 @@
 package com.company.ems.controller;
+
 import com.company.ems.dto.employee.EmployeeRequestDTO;
 import com.company.ems.dto.employee.EmployeeResponseDTO;
-import com.company.ems.entity.Employee;
-import com.company.ems.mapper.EmployeeMapper;
 import com.company.ems.service.EmployeeService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

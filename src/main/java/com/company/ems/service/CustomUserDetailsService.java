@@ -2,9 +2,6 @@ package com.company.ems.service;
 
 import com.company.ems.entity.Employee;
 import com.company.ems.repository.EmployeeRepository;
-import com.company.ems.service.CustomUserDetailsService;
-
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

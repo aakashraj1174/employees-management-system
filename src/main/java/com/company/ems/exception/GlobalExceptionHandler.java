@@ -7,11 +7,9 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Map;
 import java.util.HashMap;
+import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -44,7 +42,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<ErrorResponse> handleDUplicate(DataIntegrityViolationException ex) {
+    public ResponseEntity<ErrorResponse> handleDuplicate(DataIntegrityViolationException ex) {
         ErrorResponse error = new ErrorResponse(409, "Email already exist",  LocalDateTime.now());
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
         }

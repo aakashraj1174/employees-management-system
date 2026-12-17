@@ -6,9 +6,8 @@ import com.company.ems.entity.Department;
 import com.company.ems.exception.ResourceNotFoundException;
 import com.company.ems.mapper.DepartmentMapper;
 import com.company.ems.repository.DepartmentRepository;
-
-
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 
 @Service

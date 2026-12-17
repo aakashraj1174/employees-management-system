@@ -1,7 +1,6 @@
 package com.company.ems.dto.leave;
 
 
-import com.company.ems.entity.Employee;
 import com.company.ems.entity.LeaveStatus;
 import com.company.ems.entity.LeaveType;
 import lombok.Data;
