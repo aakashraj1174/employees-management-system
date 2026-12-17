@@ -17,4 +17,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
 
     List<String> findLatestCodesByPrefix(String prefix, Pageable pageable);
+
+
+    Optional<Employee>findByEmail(String email);
 }

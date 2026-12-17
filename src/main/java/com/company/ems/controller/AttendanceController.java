@@ -33,8 +33,8 @@ public class AttendanceController {
 
     @PostMapping
     public ResponseEntity<AttendanceResponseDTO>createAttendance(@Valid @RequestBody AttendanceRequestDTO dto){
-        AttendanceResponseDTO  response = attendanceService.createAttendance(dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        AttendanceResponseDTO  create = attendanceService.createAttendance(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(create);
     }
 
 

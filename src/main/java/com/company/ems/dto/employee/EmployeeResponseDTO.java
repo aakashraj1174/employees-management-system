@@ -12,4 +12,5 @@ public class EmployeeResponseDTO {
     private Double salary;
     private String departmentName;
     private String employeeCode;
+    private String roleName;
 }

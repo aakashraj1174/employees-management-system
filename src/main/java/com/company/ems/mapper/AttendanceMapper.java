@@ -2,6 +2,7 @@ package com.company.ems.mapper;
 
 import com.company.ems.dto.attendance.AttendanceRequestDTO;
 import com.company.ems.dto.attendance.AttendanceResponseDTO;
+import com.company.ems.dto.leave.LeaveRequestDTO;
 import com.company.ems.entity.Attendance;
 import com.company.ems.entity.Employee;
 import org.springframework.stereotype.Component;
@@ -33,7 +34,7 @@ public class AttendanceMapper {
 
         return response;
 
-
-
     }
+
+
 }

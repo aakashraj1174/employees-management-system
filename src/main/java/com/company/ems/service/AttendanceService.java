@@ -4,6 +4,7 @@ import com.company.ems.dto.attendance.AttendanceRequestDTO;
 import com.company.ems.dto.attendance.AttendanceResponseDTO;
 import com.company.ems.entity.Attendance;
 import com.company.ems.entity.Employee;
+import com.company.ems.exception.ResourceNotFoundException;
 import com.company.ems.mapper.AttendanceMapper;
 import com.company.ems.repository.AttendanceRepository;
 import com.company.ems.repository.EmployeeRepository;
@@ -34,13 +35,13 @@ public class AttendanceService {
 
     public AttendanceResponseDTO getAttendanceById(Long attendanceId) {
         Attendance attendance = attendanceRepository.findById(attendanceId)
-                .orElseThrow(()-> new RuntimeException("attendance id not found"));
+                .orElseThrow(()-> new ResourceNotFoundException("attendance id not found"));
         return attendanceMapper.toAttendanceResponseDTO(attendance);
     }
 
     public AttendanceResponseDTO createAttendance(AttendanceRequestDTO dto){
         Employee employee = employeeRepository.findById(dto.getEmployeeId())
-                .orElseThrow(()-> new RuntimeException("Employee not found"));
+                .orElseThrow(()-> new ResourceNotFoundException("Employee not found"));
         Attendance attendance = attendanceMapper.toEntity(dto, employee);
         attendanceRepository.save(attendance);
         return attendanceMapper.toAttendanceResponseDTO(attendance);
@@ -49,7 +50,7 @@ public class AttendanceService {
 
     public AttendanceResponseDTO updateAttendance(Long attendanceId, AttendanceRequestDTO dto){
         Attendance existingAttendance = attendanceRepository.findById(attendanceId)
-                .orElseThrow(()-> new RuntimeException("attendance id not found"));
+                .orElseThrow(()-> new ResourceNotFoundException("attendance id not found"));
 
         existingAttendance.setDate(dto.getDate());
         existingAttendance.setStatus(dto.getStatus());
@@ -64,7 +65,7 @@ public class AttendanceService {
 
     public void deleteAttendance(Long attendanceId){
         Attendance existingAttendance = attendanceRepository.findById(attendanceId)
-                .orElseThrow(()-> new RuntimeException("attendance id not found"));
+                .orElseThrow(()-> new ResourceNotFoundException("attendance id not found"));
         attendanceRepository.delete(existingAttendance);
     }
 }

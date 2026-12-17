@@ -28,6 +28,9 @@ public class Employee {
     @Column(name = "employee_code", unique = true)
     private String employeeCode;
 
+    @Column(nullable = false)
+    private String password;
+
 
     @ManyToOne
     @JoinColumn(name = "department_id")

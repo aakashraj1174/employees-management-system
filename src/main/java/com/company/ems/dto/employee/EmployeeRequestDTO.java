@@ -1,8 +1,5 @@
 package com.company.ems.dto.employee;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 
 
@@ -17,6 +14,10 @@ public class EmployeeRequestDTO {
     @NotBlank (message = "Email is required")
     @Email(message = "Email should be valid")
     private String email;
+
+    @NotBlank(message = "password id required")
+    @Size(min = 8, message = "password must be at least 8 characters")
+    private String password;
 
     @NotNull(message = "Salary is required")
     @Positive(message = "Salary must be positive")

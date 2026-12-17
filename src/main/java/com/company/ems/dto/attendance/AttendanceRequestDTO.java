@@ -2,6 +2,7 @@ package com.company.ems.dto.attendance;
 
 
 import com.company.ems.entity.AttendanceStatus;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
@@ -14,8 +15,7 @@ public class AttendanceRequestDTO {
     @NotNull(message = "Employee Id is required")
     private Long employeeId;
 
-    @NotNull(message = "Employee name is required")
-    private String employeeName;
+
 
     @NotNull(message = "Date is required")
     private LocalDate date;
