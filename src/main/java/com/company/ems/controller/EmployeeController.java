@@ -6,6 +6,7 @@ import com.company.ems.service.EmployeeService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,16 +24,19 @@ public class EmployeeController {
 
     }
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     public ResponseEntity<List<EmployeeResponseDTO>> getAllEmployee(){
         return ResponseEntity.ok(employeeService.getAllEmployee());
     }
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     public ResponseEntity<EmployeeResponseDTO>getEmployeeById(@PathVariable Long id){
         return ResponseEntity.ok( employeeService.getEmployeeById(id));
 
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN')")
     public ResponseEntity<EmployeeResponseDTO> createEmployee(@Valid @RequestBody EmployeeRequestDTO dto ){
         EmployeeResponseDTO response  = employeeService.createEmployee(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
@@ -40,12 +44,14 @@ public class EmployeeController {
 
     }
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN')")
     public ResponseEntity<EmployeeResponseDTO> updateEmployee(@PathVariable Long id, @Valid @RequestBody EmployeeRequestDTO dto){
         EmployeeResponseDTO updatedEmployee = employeeService.updateEmployee(id, dto);
         return ResponseEntity.ok(updatedEmployee);
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN')")
     public ResponseEntity<Void> deleteEmployee(@PathVariable Long id){
         employeeService.deleteEmployee(id);
         return ResponseEntity.noContent().build();

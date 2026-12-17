@@ -46,5 +46,7 @@ public class GlobalExceptionHandler {
         ErrorResponse error = new ErrorResponse(409, "Email already exist",  LocalDateTime.now());
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
         }
+
+
     }
 
